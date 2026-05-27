@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>黑曜纪元：战略原型</title>
+    <link rel="stylesheet" href="./styles.css">
+  </head>
+  <body>
+    <div id="app" class="shell">
+      <header class="topbar" aria-label="帝国状态">
+        <div class="brand">
+          <div class="mark" aria-hidden="true"></div>
+          <div>
+            <h1>黑曜纪元</h1>
+            <p id="phaseLabel">二战阶段</p>
+          </div>
+        </div>
+        <div class="resource-strip" id="resourceStrip"></div>
+        <div class="timebox">
+          <div id="dateLabel">1939 年 9 月</div>
+          <div class="time-controls">
+            <button id="advanceBtn" class="primary">推进季度</button>
+            <button id="autoBtn" title="自动推进" aria-label="自动推进">
+              <span class="button-icon play-icon" aria-hidden="true"></span>
+            </button>
+          </div>
+        </div>
+      </header>
+
+      <main class="game-grid">
+        <aside class="left-rail" aria-label="国家概况">
+          <section class="panel doctrine-panel">
+            <div class="panel-title">
+              <h2>战局概览</h2>
+              <span id="globalControlPill" class="pill"></span>
+            </div>
+            <div class="meter-stack">
+              <div class="meter-row">
+                <span>全球控制</span>
+                <strong id="globalControlValue"></strong>
+                <div class="meter"><span id="globalControlBar"></span></div>
+              </div>
+              <div class="meter-row">
+                <span>国内稳定</span>
+                <strong id="stabilityValue"></strong>
+                <div class="meter"><span id="stabilityBar"></span></div>
+              </div>
+              <div class="meter-row">
+                <span>反抗压力</span>
+                <strong id="unrestValue"></strong>
+                <div class="meter danger"><span id="unrestBar"></span></div>
+              </div>
+            </div>
+          </section>
+
+          <section class="panel">
+            <div class="panel-title">
+              <h2>阶段目标</h2>
+              <span id="objectiveState" class="mini-label"></span>
+            </div>
+            <ol id="objectiveList" class="objective-list"></ol>
+          </section>
+
+          <section class="panel">
+            <div class="panel-title">
+              <h2>战报</h2>
+            </div>
+            <div id="eventFeed" class="event-feed"></div>
+          </section>
+        </aside>
+
+        <section class="map-stage" aria-label="战略地图">
+          <canvas id="warCanvas"></canvas>
+          <div id="mapTooltip" class="map-tooltip" hidden></div>
+          <div class="map-overlay">
+            <div class="legend">
+              <span><i class="legend-dot player"></i>黑曜阵营</span>
+              <span><i class="legend-dot allied"></i>盟军控制</span>
+              <span><i class="legend-dot battle"></i>历史战役</span>
+            </div>
+            <div class="perf-note">Canvas 动态地图 · DPR 自适应 · 轻量粒子与路径</div>
+          </div>
+        </section>
+
+        <aside class="right-rail" aria-label="指挥面板">
+          <section class="panel selected-panel">
+            <div class="panel-title">
+              <h2 id="regionName">战区</h2>
+              <span id="regionTheater" class="mini-label"></span>
+            </div>
+            <div class="region-stats" id="regionStats"></div>
+            <div class="action-grid" id="actionGrid"></div>
+          </section>
+
+          <section class="panel">
+            <div class="panel-title">
+              <h2>著名战役</h2>
+              <span id="battleCount" class="mini-label"></span>
+            </div>
+            <div id="battleList" class="battle-list"></div>
+          </section>
+
+          <section class="panel tech-panel">
+            <div class="panel-title">
+              <h2>科技路线</h2>
+              <span id="activeResearchLabel" class="mini-label"></span>
+            </div>
+            <div id="techList" class="tech-list"></div>
+          </section>
+        </aside>
+      </main>
+    </div>
+
+    <script src="./app.js"></script>
+  </body>
+</html>

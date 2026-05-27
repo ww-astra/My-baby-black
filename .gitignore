@@ -1,0 +1,13 @@
+# Local preview and temporary files
+*.log
+*.tmp
+*.bak
+
+# OS/editor noise
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# Generated screenshots
+preview.png
